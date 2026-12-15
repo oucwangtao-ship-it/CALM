@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+output/
+assets/
+assets_local/
+.DS_Store
