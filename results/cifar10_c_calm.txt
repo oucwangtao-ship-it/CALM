@@ -1,0 +1,304 @@
+=== cfgs/vit/cifar10_c/cast_main.yaml  dev=0 22:31 ===
+[26/12/10 22:32:01] [conf.py:  512]: PyTorch Version: torch=2.1.0+cu121, cuda=12.1, cudnn=8902
+[26/12/10 22:32:01] [conf.py:  513]: CKPT_DIR: ./assets/ckpt
+CLIP:
+  FREEZE_TEXT_ENCODER: True
+  PRECISION: fp16
+  PROMPT_MODE: custom
+  PROMPT_PATH: datasets/cupl_prompts/CuPL_ImageNet_prompts.json
+  PROMPT_TEMPLATE: ['a photo of a {}.']
+CONTRAST:
+  BASE_TEMPERATURE: 1.0
+  MODE: all
+  PROJECTION_DIM: 128
+  TEMPERATURE: 1.0
+CORRUPTION:
+  DATASET: cifar10_c
+  NUM_EX: -1
+  SEVERITY: [5]
+  TYPE: ['gaussian_noise', 'shot_noise', 'impulse_noise', 'defocus_blur', 'glass_blur', 'motion_blur', 'zoom_blur', 'snow', 'frost', 'fog', 'brightness', 'contrast', 'elastic_transform', 'pixelate', 'jpeg_compression']
+CUDNN:
+  BENCHMARK: True
+DATA_DIR: ./assets
+DATA_Paired: False
+DESC: 
+DETERMINISM: False
+LOG_DEST: cast_main_261210_223201.txt
+LOG_TIME: 261210_223201
+MIXED_PRECISION: True
+MODEL:
+  ADAPTATION: das
+  ARCH: VIT_B_224_Style
+  CKPT_PATH: assets/ckpt/vit_base_patch16_224_augreg_in1k-CIFAR10-best.pth
+  EPISODIC: False
+  HRA_R: 0
+  HRA_SKIP_BLOCKS: [10, 11, 12]
+  RESET_AFTER_NUM_UPDATES: 0
+  USE_CLIP: False
+  WEIGHTS: IMAGENET1K_V1
+  load_ckpt: True
+M_TEACHER:
+  MOMENTUM: 0.9
+OPTIM:
+  BETA: 0.9
+  DAMPENING: 0.0
+  LR: 1e-05
+  METHOD: Adam
+  MOMENTUM: 0.9
+  NESTEROV: True
+  STEPS: 1
+  WD: 0.0
+P0C_CSV: 
+PER_BATCH_CSV: 
+PER_SAMPLE_NPZ: 
+PRINT_EVERY: -1
+RNG_SEED: 1
+SAVE_DIR: ./output/das/VIT_B_224_Style/continual/cifar10_c_261210_223201
+SETTING: continual
+SOURCE:
+  NUM_SAMPLES: 2000
+  NUM_WORKERS: 4
+  PERCENTAGE: 1.0
+  SYN_DIR: 
+  SYN_NOISE_RMS: 0.0
+  USE_SYN: True
+STYLE:
+  BRA_BANK: assets_local/proxy_bank_feats.pt
+  EFDM_QUANTILES: 512
+  EFDM_STE: True
+  FEAT_WCT_POW: 1.0
+  FEAT_WCT_RANK: -1
+  FEAT_WCT_SHRINK: 1.0
+  FEAT_WCT_TRUST_KAPPA: 0.0
+  FLOW_ALPHA: 1.0
+  FLOW_CKPT: 
+  FLOW_POS: [0, 1, 2, 3, 4, 5]
+  FLOW_STEPS: 10
+  FREEZE_HEAD: False
+  FourierST_ALPHA: 1.0
+  FourierST_RATIO: 0.5
+  GEO_ALPHA: 0.5
+  LAMBDA_BRA: 300.0
+  LAMBDA_CE_SRC: 0.0
+  LAMBDA_CE_TRG: 1.0
+  LAMBDA_CONT: 0.0
+  LAMBDA_ENT: 0.0
+  LAMBDA_FWD_CONS: 0.0
+  LAMBDA_MASK_CONS: 0.0
+  LAMBDA_ML_ANCHOR: 100.0
+  LAMBDA_REL_ANCHOR: 300.0
+  LAMBDA_REL_INTRA: 300.0
+  LAMBDA_REL_ORIENT: 0.0
+  LAMBDA_RF_ST: 0.0
+  LAMBDA_RF_TEACHER: 0.0
+  MASK_RATIO: 0.5
+  ML_ANCHOR_LAYERS: [9, 10, 11]
+  N_FWD_VIEWS: 1
+  PROXY_BRANCH_FORCE: False
+  READOUT_MODE: single
+  READOUT_VIEW_W: 0.5
+  REL_ANCHOR_ALLPAIR: False
+  REL_ANCHOR_HUBER_DELTA: 0.0
+  REL_ANCHOR_MIN_CNT: 2
+  REL_ANCHOR_MODE: pair
+  REL_ANCHOR_NORM: l2
+  REL_ANCHOR_REFVIEW: False
+  REL_ANCHOR_SRC: proxy
+  REL_EQUIV_ELASTIC: 0.0
+  REL_EQUIV_ROT: 7.0
+  REL_EQUIV_SCALE: 0.1
+  REL_EQUIV_SHIFT: 0.06
+  REL_EQUIV_W: 0.0
+  REL_OPT_TRANSPORT_W: 0.0
+  REVFLOW_ALPHA: 1.0
+  REVFLOW_CKPT: assets_local/flow_reverse_generic2.pt
+  REVFLOW_CLASS_COND: False
+  REVFLOW_POS: [5]
+  REVFLOW_SRC_WCT: True
+  REVFLOW_STEPS: 10
+  RF_GATE_K: 10
+  RF_LANDING_MEAN: False
+  RF_LANDING_MODE: full
+  RF_LANDING_POS: [0, 1, 2, 3, 4, 5]
+  RF_LANDING_REF: src
+  RF_NO_FLOW: True
+  RF_NO_TRANSPORT: False
+  RF_READER: host
+  RF_SRC_STATS: assets_local/src_stats_cifar10.pt
+  RF_TEACHER_CKPT: assets_local/head_clean_cls.pt
+  RF_TEACHER_MIX: 0.5
+  RF_VOTE_SHUFFLE: False
+  RF_VOTE_W: 1.0
+  SRC_GROUP_NCLS: 5
+  SRC_LABEL_SMOOTHING: 0.0
+  SRC_PER_CLASS: 5
+  SRC_SAMPLE: uniform
+  SR_ALPHA: 0.1
+  SR_BETA_MAX: 0.01
+  SR_LAYERS: [6, 7, 8, 9, 10, 11]
+  ST_DOSE_RHO: 1.0
+  ST_DOSE_SPACE: feat
+  ST_DOSE_UPTO: -1
+  ST_DOSE_VEC: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.6, 0.36, 0.216, 0.1296, 0.07776, 0.046656]
+  ST_ENT_FRAC: 0.0
+  ST_GRID: 2
+  ST_GRID_UPTO: 0
+  ST_LAYERS: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  ST_RF_GATE: off
+  SUPCON_ENT_FRAC: 0.0
+  TANGENT_MODE: off
+  USE_BRA: False
+  USE_EFDM: False
+  USE_FeatWCT: True
+  USE_FlowBridge: False
+  USE_FourierST: False
+  USE_ML_ANCHOR: False
+  USE_RelAnchor: True
+  USE_RevFlow: False
+  USE_STRUCT_RESTORE: False
+  WCT_MODE: full
+  WCT_STYLE_MEM: 0.0
+  WCT_TRANSPORT_MEAN: False
+TEST:
+  BATCH_SIZE: 50
+  DEBUG: False
+  DELTA_DIRICHLET: 0.0
+  IMG_SIZE: None
+  LR_DECAY_WITH_BS: False
+  NUM_WORKERS: 2
+  N_AUGMENTATIONS: 32
+  WINDOW_LENGTH: 1
+TPT:
+  CLASS_TOKEN_POS: end
+  CTX_INIT: a_photo_of_a
+  N_CTX: 4
+  SELECTION_P: 0.1
+USE_WANDB: False
+[26/12/10 22:32:12] [test_time.py:   82]: Missing keys in state_dict: ['ctta_img_norm.mean', 'ctta_img_norm.std']
+[26/12/10 22:32:12] [test_time.py:   85]: Successfully loaded model checkpoint from assets/ckpt/vit_base_patch16_224_augreg_in1k-CIFAR10-best.pth
+[26/12/10 22:32:12] [base.py:   57]: Trainable parameters: ['cls_token', 'pos_embed', 'patch_embed.proj.weight', 'patch_embed.proj.bias', 'blocks.0.norm1.weight', 'blocks.0.norm1.bias', 'blocks.0.attn.qkv.weight', 'blocks.0.attn.qkv.bias', 'blocks.0.attn.proj.weight', 'blocks.0.attn.proj.bias', 'blocks.0.norm2.weight', 'blocks.0.norm2.bias', 'blocks.0.mlp.fc1.weight', 'blocks.0.mlp.fc1.bias', 'blocks.0.mlp.fc2.weight', 'blocks.0.mlp.fc2.bias', 'blocks.1.norm1.weight', 'blocks.1.norm1.bias', 'blocks.1.attn.qkv.weight', 'blocks.1.attn.qkv.bias', 'blocks.1.attn.proj.weight', 'blocks.1.attn.proj.bias', 'blocks.1.norm2.weight', 'blocks.1.norm2.bias', 'blocks.1.mlp.fc1.weight', 'blocks.1.mlp.fc1.bias', 'blocks.1.mlp.fc2.weight', 'blocks.1.mlp.fc2.bias', 'blocks.2.norm1.weight', 'blocks.2.norm1.bias', 'blocks.2.attn.qkv.weight', 'blocks.2.attn.qkv.bias', 'blocks.2.attn.proj.weight', 'blocks.2.attn.proj.bias', 'blocks.2.norm2.weight', 'blocks.2.norm2.bias', 'blocks.2.mlp.fc1.weight', 'blocks.2.mlp.fc1.bias', 'blocks.2.mlp.fc2.weight', 'blocks.2.mlp.fc2.bias', 'blocks.3.norm1.weight', 'blocks.3.norm1.bias', 'blocks.3.attn.qkv.weight', 'blocks.3.attn.qkv.bias', 'blocks.3.attn.proj.weight', 'blocks.3.attn.proj.bias', 'blocks.3.norm2.weight', 'blocks.3.norm2.bias', 'blocks.3.mlp.fc1.weight', 'blocks.3.mlp.fc1.bias', 'blocks.3.mlp.fc2.weight', 'blocks.3.mlp.fc2.bias', 'blocks.4.norm1.weight', 'blocks.4.norm1.bias', 'blocks.4.attn.qkv.weight', 'blocks.4.attn.qkv.bias', 'blocks.4.attn.proj.weight', 'blocks.4.attn.proj.bias', 'blocks.4.norm2.weight', 'blocks.4.norm2.bias', 'blocks.4.mlp.fc1.weight', 'blocks.4.mlp.fc1.bias', 'blocks.4.mlp.fc2.weight', 'blocks.4.mlp.fc2.bias', 'blocks.5.norm1.weight', 'blocks.5.norm1.bias', 'blocks.5.attn.qkv.weight', 'blocks.5.attn.qkv.bias', 'blocks.5.attn.proj.weight', 'blocks.5.attn.proj.bias', 'blocks.5.norm2.weight', 'blocks.5.norm2.bias', 'blocks.5.mlp.fc1.weight', 'blocks.5.mlp.fc1.bias', 'blocks.5.mlp.fc2.weight', 'blocks.5.mlp.fc2.bias', 'blocks.6.norm1.weight', 'blocks.6.norm1.bias', 'blocks.6.attn.qkv.weight', 'blocks.6.attn.qkv.bias', 'blocks.6.attn.proj.weight', 'blocks.6.attn.proj.bias', 'blocks.6.norm2.weight', 'blocks.6.norm2.bias', 'blocks.6.mlp.fc1.weight', 'blocks.6.mlp.fc1.bias', 'blocks.6.mlp.fc2.weight', 'blocks.6.mlp.fc2.bias', 'blocks.7.norm1.weight', 'blocks.7.norm1.bias', 'blocks.7.attn.qkv.weight', 'blocks.7.attn.qkv.bias', 'blocks.7.attn.proj.weight', 'blocks.7.attn.proj.bias', 'blocks.7.norm2.weight', 'blocks.7.norm2.bias', 'blocks.7.mlp.fc1.weight', 'blocks.7.mlp.fc1.bias', 'blocks.7.mlp.fc2.weight', 'blocks.7.mlp.fc2.bias', 'blocks.8.norm1.weight', 'blocks.8.norm1.bias', 'blocks.8.attn.qkv.weight', 'blocks.8.attn.qkv.bias', 'blocks.8.attn.proj.weight', 'blocks.8.attn.proj.bias', 'blocks.8.norm2.weight', 'blocks.8.norm2.bias', 'blocks.8.mlp.fc1.weight', 'blocks.8.mlp.fc1.bias', 'blocks.8.mlp.fc2.weight', 'blocks.8.mlp.fc2.bias', 'blocks.9.norm1.weight', 'blocks.9.norm1.bias', 'blocks.9.attn.qkv.weight', 'blocks.9.attn.qkv.bias', 'blocks.9.attn.proj.weight', 'blocks.9.attn.proj.bias', 'blocks.9.norm2.weight', 'blocks.9.norm2.bias', 'blocks.9.mlp.fc1.weight', 'blocks.9.mlp.fc1.bias', 'blocks.9.mlp.fc2.weight', 'blocks.9.mlp.fc2.bias', 'blocks.10.norm1.weight', 'blocks.10.norm1.bias', 'blocks.10.attn.qkv.weight', 'blocks.10.attn.qkv.bias', 'blocks.10.attn.proj.weight', 'blocks.10.attn.proj.bias', 'blocks.10.norm2.weight', 'blocks.10.norm2.bias', 'blocks.10.mlp.fc1.weight', 'blocks.10.mlp.fc1.bias', 'blocks.10.mlp.fc2.weight', 'blocks.10.mlp.fc2.bias', 'blocks.11.norm1.weight', 'blocks.11.norm1.bias', 'blocks.11.attn.qkv.weight', 'blocks.11.attn.qkv.bias', 'blocks.11.attn.proj.weight', 'blocks.11.attn.proj.bias', 'blocks.11.norm2.weight', 'blocks.11.norm2.bias', 'blocks.11.mlp.fc1.weight', 'blocks.11.mlp.fc1.bias', 'blocks.11.mlp.fc2.weight', 'blocks.11.mlp.fc2.bias', 'norm.weight', 'norm.bias', 'head.weight', 'head.bias']
+[26/12/10 22:32:12] [base.py:   58]: Number of trainable parameters: 152
+[26/12/10 22:32:12] [base.py:  216]: #Trainable/total parameters: 85,806,346/85,806,346 	 Ratio: 100.000% 
+[26/12/10 22:32:13] [data_loading.py:  406]: Number of images in source loader: 2000/2000 	 Reduction factor = 1.0000
+[26/12/10 22:32:13] [data_loading.py:  414]: Number of images and batches in source loader: #img = 2000 #batches = 40
+Loaded cifar10_c dataset from ./assets/Syn_datasets/synthetic_data_cifar10
+Found 10 classes: ['airplane', 'automobile', 'bird', 'cat', 'deer', 'dog', 'frog', 'horse', 'ship', 'truck']
+Total images: 2000
+[26/12/10 22:32:13] [ref_vote.py:  129]: RevFlow+SrcWCT: assets_local/src_stats_cifar10.pt | 着陆层 [0, 1, 2, 3, 4, 5] | 流层 [5] | 逐层 mu.norm={0: 2.29, 1: 13.813, 2: 16.017, 3: 20.048, 4: 23.79, 5: 27.27}
+[26/12/10 22:32:13] [ref_vote.py:  135]: 第三票: 仅源统计着陆 | 着陆层 [5]
+[26/12/10 22:32:14] [das.py:  195]: [RelAnchor] 未启用净侧读者, 已单独建立源空间快照(冻结)
+[26/12/10 22:32:14] [das.py:  198]: [RelAnchor] 关系锚启用: mode=pair λ=300.000 min_cnt=2 orient_λ=0.000 (代理数据只提供类间关系, 不做逐样本 CE)
+[26/12/10 22:32:14] [das.py:  233]: 特征级桥: WCT(批级协方差白化-上色) @ ST_LAYERS=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] (shrink=1.0, rank=-1, pow=1.0)
+[26/12/10 22:32:14] [das.py:  244]: 染色配置: 算子=None | 闸门 USE_st=False (Fourier=False)
+[26/12/10 22:32:14] [test_time.py:   95]: Successfully prepared test-time adaptation method: das
+[26/12/10 22:32:14] [test_time.py:  106]: Using cifar10_c with the following domain sequence: ['gaussian_noise', 'shot_noise', 'impulse_noise', 'defocus_blur', 'glass_blur', 'motion_blur', 'zoom_blur', 'snow', 'frost', 'fog', 'brightness', 'contrast', 'elastic_transform', 'pixelate', 'jpeg_compression']
+[26/12/10 22:32:14] [test_time.py:  132]: resetting model
+[26/12/10 22:32:18] [test_time.py:  168]: Using the following data transformation:
+Compose(
+    Resize(size=(224, 224), interpolation=bilinear, max_size=None, antialias=warn)
+    ToTensor()
+)
+initing AdaptiveSampler
+Injecting style transfer in layers [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] at positions [True, True, True, True, True, True, True, True, True, True, True, True, False, False, False]
+[26/12/10 22:32:20] [das.py: 1135]: [RelAnchor] 首批生效: mode=pair loss=0.02225 orient=off 参与单元=1100 (代理批 50 张)
+[26/12/10 22:38:05] [test_time.py:  192]: cifar10_c error % [gaussian_noise5][key=ensemble][#samples=10000]: 13.74%
+[26/12/10 22:38:05] [test_time.py:  192]: cifar10_c error % [gaussian_noise5][key=outputs_test][#samples=10000]: 16.74%
+[26/12/10 22:38:05] [test_time.py:  192]: cifar10_c error % [gaussian_noise5][key=outputs_ema][#samples=10000]: 17.78%
+[26/12/10 22:38:05] [test_time.py:  192]: cifar10_c error % [gaussian_noise5][key=outputs_test_rf][#samples=10000]: 15.91%
+[26/12/10 22:38:05] [test_time.py:  192]: cifar10_c error % [gaussian_noise5][key=ensemble_2way_old][#samples=10000]: 13.74%
+[26/12/10 22:38:05] [test_time.py:  136]: not resetting model
+[26/12/10 22:44:20] [test_time.py:  192]: cifar10_c error % [shot_noise5][key=ensemble][#samples=10000]: 11.30%
+[26/12/10 22:44:20] [test_time.py:  192]: cifar10_c error % [shot_noise5][key=outputs_test][#samples=10000]: 12.51%
+[26/12/10 22:44:20] [test_time.py:  192]: cifar10_c error % [shot_noise5][key=outputs_ema][#samples=10000]: 12.47%
+[26/12/10 22:44:20] [test_time.py:  192]: cifar10_c error % [shot_noise5][key=outputs_test_rf][#samples=10000]: 14.24%
+[26/12/10 22:44:20] [test_time.py:  192]: cifar10_c error % [shot_noise5][key=ensemble_2way_old][#samples=10000]: 11.30%
+[26/12/10 22:44:20] [test_time.py:  136]: not resetting model
+[26/12/10 22:50:30] [test_time.py:  192]: cifar10_c error % [impulse_noise5][key=ensemble][#samples=10000]: 16.20%
+[26/12/10 22:50:30] [test_time.py:  192]: cifar10_c error % [impulse_noise5][key=outputs_test][#samples=10000]: 15.24%
+[26/12/10 22:50:30] [test_time.py:  192]: cifar10_c error % [impulse_noise5][key=outputs_ema][#samples=10000]: 15.58%
+[26/12/10 22:50:30] [test_time.py:  192]: cifar10_c error % [impulse_noise5][key=outputs_test_rf][#samples=10000]: 23.37%
+[26/12/10 22:50:30] [test_time.py:  192]: cifar10_c error % [impulse_noise5][key=ensemble_2way_old][#samples=10000]: 16.20%
+[26/12/10 22:50:30] [test_time.py:  136]: not resetting model
+[26/12/10 22:56:43] [test_time.py:  192]: cifar10_c error % [defocus_blur5][key=ensemble][#samples=10000]: 6.41%
+[26/12/10 22:56:43] [test_time.py:  192]: cifar10_c error % [defocus_blur5][key=outputs_test][#samples=10000]: 8.24%
+[26/12/10 22:56:43] [test_time.py:  192]: cifar10_c error % [defocus_blur5][key=outputs_ema][#samples=10000]: 8.70%
+[26/12/10 22:56:43] [test_time.py:  192]: cifar10_c error % [defocus_blur5][key=outputs_test_rf][#samples=10000]: 7.06%
+[26/12/10 22:56:43] [test_time.py:  192]: cifar10_c error % [defocus_blur5][key=ensemble_2way_old][#samples=10000]: 6.41%
+[26/12/10 22:56:43] [test_time.py:  136]: not resetting model
+[26/12/10 23:02:51] [test_time.py:  192]: cifar10_c error % [glass_blur5][key=ensemble][#samples=10000]: 15.34%
+[26/12/10 23:02:51] [test_time.py:  192]: cifar10_c error % [glass_blur5][key=outputs_test][#samples=10000]: 16.62%
+[26/12/10 23:02:51] [test_time.py:  192]: cifar10_c error % [glass_blur5][key=outputs_ema][#samples=10000]: 16.98%
+[26/12/10 23:02:51] [test_time.py:  192]: cifar10_c error % [glass_blur5][key=outputs_test_rf][#samples=10000]: 17.98%
+[26/12/10 23:02:51] [test_time.py:  192]: cifar10_c error % [glass_blur5][key=ensemble_2way_old][#samples=10000]: 15.34%
+[26/12/10 23:02:51] [test_time.py:  136]: not resetting model
+[26/12/10 23:08:57] [test_time.py:  192]: cifar10_c error % [motion_blur5][key=ensemble][#samples=10000]: 7.45%
+[26/12/10 23:08:57] [test_time.py:  192]: cifar10_c error % [motion_blur5][key=outputs_test][#samples=10000]: 8.41%
+[26/12/10 23:08:57] [test_time.py:  192]: cifar10_c error % [motion_blur5][key=outputs_ema][#samples=10000]: 8.55%
+[26/12/10 23:08:57] [test_time.py:  192]: cifar10_c error % [motion_blur5][key=outputs_test_rf][#samples=10000]: 8.11%
+[26/12/10 23:08:57] [test_time.py:  192]: cifar10_c error % [motion_blur5][key=ensemble_2way_old][#samples=10000]: 7.45%
+[26/12/10 23:08:57] [test_time.py:  136]: not resetting model
+[26/12/10 23:26:36] [test_time.py:  192]: cifar10_c error % [zoom_blur5][key=ensemble][#samples=10000]: 5.15%
+[26/12/10 23:26:36] [test_time.py:  192]: cifar10_c error % [zoom_blur5][key=outputs_test][#samples=10000]: 5.63%
+[26/12/10 23:26:36] [test_time.py:  192]: cifar10_c error % [zoom_blur5][key=outputs_ema][#samples=10000]: 5.63%
+[26/12/10 23:26:36] [test_time.py:  192]: cifar10_c error % [zoom_blur5][key=outputs_test_rf][#samples=10000]: 6.03%
+[26/12/10 23:26:36] [test_time.py:  192]: cifar10_c error % [zoom_blur5][key=ensemble_2way_old][#samples=10000]: 5.15%
+[26/12/10 23:26:36] [test_time.py:  136]: not resetting model
+[26/12/10 23:43:59] [test_time.py:  192]: cifar10_c error % [snow5][key=ensemble][#samples=10000]: 6.14%
+[26/12/10 23:43:59] [test_time.py:  192]: cifar10_c error % [snow5][key=outputs_test][#samples=10000]: 6.42%
+[26/12/10 23:43:59] [test_time.py:  192]: cifar10_c error % [snow5][key=outputs_ema][#samples=10000]: 6.50%
+[26/12/10 23:43:59] [test_time.py:  192]: cifar10_c error % [snow5][key=outputs_test_rf][#samples=10000]: 7.34%
+[26/12/10 23:43:59] [test_time.py:  192]: cifar10_c error % [snow5][key=ensemble_2way_old][#samples=10000]: 6.14%
+[26/12/10 23:43:59] [test_time.py:  136]: not resetting model
+[26/12/10 23:57:14] [test_time.py:  192]: cifar10_c error % [frost5][key=ensemble][#samples=10000]: 6.19%
+[26/12/10 23:57:14] [test_time.py:  192]: cifar10_c error % [frost5][key=outputs_test][#samples=10000]: 6.39%
+[26/12/10 23:57:14] [test_time.py:  192]: cifar10_c error % [frost5][key=outputs_ema][#samples=10000]: 6.49%
+[26/12/10 23:57:14] [test_time.py:  192]: cifar10_c error % [frost5][key=outputs_test_rf][#samples=10000]: 7.71%
+[26/12/10 23:57:14] [test_time.py:  192]: cifar10_c error % [frost5][key=ensemble_2way_old][#samples=10000]: 6.19%
+[26/12/10 23:57:14] [test_time.py:  136]: not resetting model
+[26/12/11 00:09:05] [test_time.py:  192]: cifar10_c error % [fog5][key=ensemble][#samples=10000]: 6.87%
+[26/12/11 00:09:05] [test_time.py:  192]: cifar10_c error % [fog5][key=outputs_test][#samples=10000]: 7.28%
+[26/12/11 00:09:05] [test_time.py:  192]: cifar10_c error % [fog5][key=outputs_ema][#samples=10000]: 7.31%
+[26/12/11 00:09:05] [test_time.py:  192]: cifar10_c error % [fog5][key=outputs_test_rf][#samples=10000]: 8.12%
+[26/12/11 00:09:05] [test_time.py:  192]: cifar10_c error % [fog5][key=ensemble_2way_old][#samples=10000]: 6.87%
+[26/12/11 00:09:05] [test_time.py:  136]: not resetting model
+[26/12/11 00:13:58] [test_time.py:  192]: cifar10_c error % [brightness5][key=ensemble][#samples=10000]: 3.48%
+[26/12/11 00:13:58] [test_time.py:  192]: cifar10_c error % [brightness5][key=outputs_test][#samples=10000]: 3.46%
+[26/12/11 00:13:58] [test_time.py:  192]: cifar10_c error % [brightness5][key=outputs_ema][#samples=10000]: 3.58%
+[26/12/11 00:13:58] [test_time.py:  192]: cifar10_c error % [brightness5][key=outputs_test_rf][#samples=10000]: 4.41%
+[26/12/11 00:13:58] [test_time.py:  192]: cifar10_c error % [brightness5][key=ensemble_2way_old][#samples=10000]: 3.48%
+[26/12/11 00:13:58] [test_time.py:  136]: not resetting model
+[26/12/11 00:17:51] [test_time.py:  192]: cifar10_c error % [contrast5][key=ensemble][#samples=10000]: 3.68%
+[26/12/11 00:17:51] [test_time.py:  192]: cifar10_c error % [contrast5][key=outputs_test][#samples=10000]: 5.19%
+[26/12/11 00:17:51] [test_time.py:  192]: cifar10_c error % [contrast5][key=outputs_ema][#samples=10000]: 5.44%
+[26/12/11 00:17:51] [test_time.py:  192]: cifar10_c error % [contrast5][key=outputs_test_rf][#samples=10000]: 4.42%
+[26/12/11 00:17:51] [test_time.py:  192]: cifar10_c error % [contrast5][key=ensemble_2way_old][#samples=10000]: 3.68%
+[26/12/11 00:17:51] [test_time.py:  136]: not resetting model
+[26/12/11 00:21:47] [test_time.py:  192]: cifar10_c error % [elastic_transform5][key=ensemble][#samples=10000]: 10.09%
+[26/12/11 00:21:47] [test_time.py:  192]: cifar10_c error % [elastic_transform5][key=outputs_test][#samples=10000]: 10.24%
+[26/12/11 00:21:47] [test_time.py:  192]: cifar10_c error % [elastic_transform5][key=outputs_ema][#samples=10000]: 10.26%
+[26/12/11 00:21:47] [test_time.py:  192]: cifar10_c error % [elastic_transform5][key=outputs_test_rf][#samples=10000]: 12.54%
+[26/12/11 00:21:47] [test_time.py:  192]: cifar10_c error % [elastic_transform5][key=ensemble_2way_old][#samples=10000]: 10.09%
+[26/12/11 00:21:47] [test_time.py:  136]: not resetting model
+[26/12/11 00:25:40] [test_time.py:  192]: cifar10_c error % [pixelate5][key=ensemble][#samples=10000]: 6.73%
+[26/12/11 00:25:40] [test_time.py:  192]: cifar10_c error % [pixelate5][key=outputs_test][#samples=10000]: 7.51%
+[26/12/11 00:25:40] [test_time.py:  192]: cifar10_c error % [pixelate5][key=outputs_ema][#samples=10000]: 7.95%
+[26/12/11 00:25:40] [test_time.py:  192]: cifar10_c error % [pixelate5][key=outputs_test_rf][#samples=10000]: 8.36%
+[26/12/11 00:25:40] [test_time.py:  192]: cifar10_c error % [pixelate5][key=ensemble_2way_old][#samples=10000]: 6.73%
+[26/12/11 00:25:40] [test_time.py:  136]: not resetting model
+[26/12/11 00:29:39] [test_time.py:  192]: cifar10_c error % [jpeg_compression5][key=ensemble][#samples=10000]: 12.97%
+[26/12/11 00:29:39] [test_time.py:  192]: cifar10_c error % [jpeg_compression5][key=outputs_test][#samples=10000]: 13.13%
+[26/12/11 00:29:39] [test_time.py:  192]: cifar10_c error % [jpeg_compression5][key=outputs_ema][#samples=10000]: 13.33%
+[26/12/11 00:29:39] [test_time.py:  192]: cifar10_c error % [jpeg_compression5][key=outputs_test_rf][#samples=10000]: 16.24%
+[26/12/11 00:29:39] [test_time.py:  192]: cifar10_c error % [jpeg_compression5][key=ensemble_2way_old][#samples=10000]: 12.97%
+[26/12/11 00:29:39] [test_time.py:  196]: Key ensemble mean error: 8.78%
+[26/12/11 00:29:39] [test_time.py:  196]: Key outputs_test mean error: 9.53%
+[26/12/11 00:29:39] [test_time.py:  196]: Key outputs_ema mean error: 9.77%
+[26/12/11 00:29:39] [test_time.py:  196]: Key outputs_test_rf mean error: 10.79%
+[26/12/11 00:29:39] [test_time.py:  196]: Key ensemble_2way_old mean error: 8.78%
+[26/12/11 00:29:39] [test_time.py:  205]: all error for key ensemble: 13.74% 11.30% 16.20% 6.41% 15.34% 7.45% 5.15% 6.14% 6.19% 6.87% 3.48% 3.68% 10.09% 6.73% 12.97%
+[26/12/11 00:29:39] [test_time.py:  205]: all error for key outputs_test: 16.74% 12.51% 15.24% 8.24% 16.62% 8.41% 5.63% 6.42% 6.39% 7.28% 3.46% 5.19% 10.24% 7.51% 13.13%
+[26/12/11 00:29:39] [test_time.py:  205]: all error for key outputs_ema: 17.78% 12.47% 15.58% 8.70% 16.98% 8.55% 5.63% 6.50% 6.49% 7.31% 3.58% 5.44% 10.26% 7.95% 13.33%
+[26/12/11 00:29:39] [test_time.py:  205]: all error for key outputs_test_rf: 15.91% 14.24% 23.37% 7.06% 17.98% 8.11% 6.03% 7.34% 7.71% 8.12% 4.41% 4.42% 12.54% 8.36% 16.24%
+[26/12/11 00:29:39] [test_time.py:  205]: all error for key ensemble_2way_old: 13.74% 11.30% 16.20% 6.41% 15.34% 7.45% 5.15% 6.14% 6.19% 6.87% 3.48% 3.68% 10.09% 6.73% 12.97%
+[26/12/11 00:29:39] [test_time.py:  212]: Total used time: 7045.58 seconds.
+=== done results/rerun_c10_2way.txt rc=0 00:29 ===

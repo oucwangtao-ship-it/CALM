@@ -1,0 +1,58 @@
+# CALM mainline config: cifar10_c, severity 5, ViT-B/16
+DATA_DIR: ./assets
+CORRUPTION:
+  DATASET: cifar10_c
+  SEVERITY:
+    - 5
+  TYPE:
+    - gaussian_noise
+    - shot_noise
+    - impulse_noise
+    - defocus_blur
+    - glass_blur
+    - motion_blur
+    - zoom_blur
+    - snow
+    - frost
+    - fog
+    - brightness
+    - contrast
+    - elastic_transform
+    - pixelate
+    - jpeg_compression
+MIXED_PRECISION: True
+MODEL:
+  ADAPTATION: calm
+  ARCH: VIT_B_224_Style
+  load_ckpt: True
+  CKPT_PATH: assets/ckpt/vit_base_patch16_224_augreg_in1k-CIFAR10-best.pth
+STYLE:
+  USE_RelAnchor: True
+  LAMBDA_REL_ANCHOR: 300.0
+  USE_FeatWCT: True
+  ST_LAYERS: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  ST_DOSE_VEC: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.6, 0.36, 0.216, 0.1296, 0.07776, 0.046656]
+  ST_GRID: 2
+  WCT_TRANSPORT_MEAN: False
+  LAMBDA_CE_TRG: 1.0
+  RF_VOTE_W: 1.0
+  SRCSTAT_LANDING: True
+  RF_SRC_STATS: assets_local/src_stats_cifar10.pt
+  RF_LANDING_POS: [0, 1, 2, 3, 4, 5]
+  RF_LANDING_MEAN: False
+OPTIM:
+  BETA: 0.9
+  LR: 1e-5
+  METHOD: Adam
+  STEPS: 1
+  WD: 0.0
+TEST:
+  BATCH_SIZE: 50
+SOURCE:
+  NUM_SAMPLES: 2000
+  USE_SYN: True
+M_TEACHER:
+  MOMENTUM: 0.9
+CONTRAST:
+  TEMPERATURE: 1.0
+  BASE_TEMPERATURE: 1.0
